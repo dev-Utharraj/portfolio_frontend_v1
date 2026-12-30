@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f5f6fc;
+  --surface: #ffffff;
+  --sunken: #e9ebf7;
+  --ink: #14163a;
+  --muted: #555978;
+  --line: #d9dcee;
+  --control: #8084a8;
+  --primary: #2d3bf0;
+  --on-primary: #ffffff;
+  --link: #2632d6;
+  --danger: #c22a14;
+  --danger-soft: #ffe7e2;
+  --success: #04704f;
+  --success-soft: #d9f5ea;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1130;
+  --surface: #191c45;
+  --sunken: #232758;
+  --ink: #f1f2ff;
+  --muted: #adb2da;
+  --line: #30356e;
+  --control: #7c82b8;
+  --primary: #3a48f7;
+  --on-primary: #ffffff;
+  --link: #a5adff;
+  --danger: #ff9a88;
+  --danger-soft: #4a1f2c;
+  --success: #6fe0b9;
+  --success-soft: #123f45;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  /* Tile colours: the same in both themes. Text on them is always midnight, except on cobalt. */
+  --color-midnight: #14163a;
+  --color-cobalt: #2d3bf0;
+  --color-coral: #ff6a55;
+  --color-sun: #ffc031;
+  --color-jade: #16b98d;
+  --color-pink: #f56fae;
+  --color-sky: #58c8ff;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-gabarito);
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-tile: tile-in 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+  --animate-dot: dot 1.1s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-0.3rem);
+    opacity: 1;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), sans-serif;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--link));
+    outline-offset: 2px;
+  }
+
+  dialog {
+    color: inherit;
+  }
+
+  /* An open modal owns the scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid var(--control);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.625rem 0.75rem;
+  /* 16px stops iOS zooming into focused inputs. */
+  font-size: 1rem;
+  line-height: 1.5rem;
+
+  &::placeholder {
+    color: var(--muted);
+  }
+
+  &:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--link) 45%, transparent);
+    outline-offset: 0;
+    border-color: var(--link);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
